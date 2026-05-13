@@ -1,0 +1,19 @@
+services:
+  # The name of our service
+  image-api:
+    # Tell Compose to build the image using the local Dockerfile
+    build: .
+    
+    # Give the running container a clear name
+    container_name: fastapi_image_server
+    
+    # Map port 8000 on the host to port 8000 in the container, so we can access the API
+    ports:
+      - "8000:8000"
+      
+    # Safe Storage Volume: Keeps your uploaded images safe if the container restarts
+    volumes:
+      - ./temp_uploads:/app/temp
+      
+    # Automatically restart the app if it crashes or if the server reboots
+    restart: always
